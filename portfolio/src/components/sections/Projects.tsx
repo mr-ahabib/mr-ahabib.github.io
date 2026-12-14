@@ -1,19 +1,6 @@
-import { motion } from "framer-motion";
-import {
-  Github,
-  ArrowUpRight,
-  Radio,
-  Bot,
-  ScanText,
-  GraduationCap,
-  FileText,
-  MessagesSquare,
-  BookOpen,
-  Stethoscope,
-  ShoppingBag,
-  Server,
-} from "lucide-react";
-import type { ReactNode } from "react";
+import { ArrowUpRight, Github } from "lucide-react";
+import { Reveal, Section } from "@/components/Section";
+import { GITHUB_URL } from "@/lib/profile";
 
 type Project = {
   title: string;
@@ -21,225 +8,178 @@ type Project = {
   link: string;
   description: string;
   tags: string[];
-  icon: ReactNode;
-  live?: boolean;
 };
 
-const LIVE_PROJECTS: Project[] = [
+const DEPLOYED: Project[] = [
   {
     title: "Islamic GPT",
     domain: "gpt-dev.asf.sh",
     link: "https://gpt-dev.asf.sh/",
     description:
-      "AI-powered Islamic knowledge assistant - answers in Bangla & English with verified references from the Qur'an, Hadith, and scholars.",
+      "An Islamic knowledge assistant that answers in Bangla and English, with references from the Qur'an, Hadith and scholars.",
     tags: ["LLM", "RAG", "FastAPI", "React", "PgVector"],
-    icon: <Bot size={22} />,
+  },
+  {
+    title: "ASF GPT Support Console",
+    domain: "support-console.asf.sh",
+    link: "https://support-console.asf.sh/login",
+    description:
+      "The knowledge base console for the ASF GPT answer engine. Staff sign in here to manage what the assistant answers from.",
+    tags: ["Knowledge Base", "LLM", "Next.js"],
   },
   {
     title: "DoceanAI Cloud",
     domain: "doceanai.cloud",
     link: "https://doceanai.cloud/",
     description:
-      "Cloud-based document intelligence - advanced OCR, document understanding, and NLP that turn scanned files into AI-ready knowledge bases.",
+      "OCR and document understanding in the cloud. It turns scanned files into searchable knowledge bases.",
     tags: ["OCR", "LLM", "Knowledge Base", "FastAPI", "React"],
-    icon: <ScanText size={22} />,
   },
   {
     title: "AI Medical LMS",
     domain: "ai-lms.eatlbd.com",
     link: "https://ai-lms.eatlbd.com/",
     description:
-      "AI medical-education platform with intelligent tutoring, domain-adapted LLMs + RAG for personalised learning, and automated assessments.",
+      "A learning platform for medical students with an LLM tutor, RAG over course material and auto-generated assessments. Used by 800+ students.",
     tags: ["LLMs", "RAG", "Vector DB", "FastAPI", "React"],
-    icon: <GraduationCap size={22} />,
   },
 ];
 
-const PROJECTS: Project[] = [
+const OPEN_SOURCE: Project[] = [
   {
     title: "Bangla PDF RAG System",
-    domain: "github.com/mr-ahabib/RAG_API",
+    domain: "mr-ahabib/RAG_API",
     link: "https://github.com/mr-ahabib/RAG_API",
     description:
-      "Reads Bangla PDFs and answers accurately by combining OCR, semantic search, and AI-powered language understanding.",
-    tags: ["FastAPI", "RAG", "React", "FAISS", "OCR"],
-    icon: <FileText size={22} />,
+      "Question answering over Bangla PDFs using OCR, semantic search and an LLM.",
+    tags: ["FastAPI", "RAG", "FAISS", "OCR"],
   },
   {
     title: "RAG Q&A and MCQ Generator",
-    domain: "github.com/mr-ahabib/RAG_MCQ_QA",
+    domain: "mr-ahabib/RAG_MCQ_QA",
     link: "https://github.com/mr-ahabib/RAG_MCQ_QA",
     description:
-      "A RAG system that answers questions, supports chat, and generates MCQs from documents — FastAPI backend with a React frontend.",
-    tags: ["FastAPI", "FAISS", "RAG", "React", "Llama"],
-    icon: <MessagesSquare size={22} />,
-  },
-  {
-    title: "Book Critic App",
-    domain: "github.com/mr-ahabib/Book_Critic",
-    link: "https://github.com/mr-ahabib/Book_Critic",
-    description:
-      "Mobile app for discovering, reviewing, and discussing books, with Redux state management, pagination, and reusable components.",
-    tags: ["React Native", "TypeScript", "Express.js", "Redux", "Expo"],
-    icon: <BookOpen size={22} />,
+      "Chat with your documents and generate MCQs from them. FastAPI backend, React frontend.",
+    tags: ["FastAPI", "FAISS", "RAG", "Llama"],
   },
   {
     title: "DocLink",
-    domain: "github.com/mr-ahabib/DocLink",
+    domain: "mr-ahabib/DocLink",
     link: "https://github.com/mr-ahabib/DocLink",
     description:
-      "Medical app to manage health records, get condition insights via symptom-based disease classification, and scan documents with OCR.",
-    tags: ["TypeScript", "React Native", "MySQL", "Express", "OCR"],
-    icon: <Stethoscope size={22} />,
+      "Mobile app for health records, with symptom-based disease classification and OCR for scanning documents.",
+    tags: ["React Native", "TypeScript", "MySQL", "OCR"],
+  },
+  {
+    title: "Book Critic App",
+    domain: "mr-ahabib/Book_Critic",
+    link: "https://github.com/mr-ahabib/Book_Critic",
+    description:
+      "Mobile app for finding, reviewing and discussing books.",
+    tags: ["React Native", "TypeScript", "Express.js", "Redux"],
   },
   {
     title: "ShopSphere",
-    domain: "github.com/mr-ahabib",
-    link: "https://github.com/mr-ahabib",
+    domain: "mr-ahabib",
+    link: GITHUB_URL,
     description:
-      "Eco-themed mobile shopping app featuring product browsing, wishlist, cart functionality, and smooth animated UI.",
+      "Mobile shopping app with product browsing, wishlist and cart.",
     tags: ["React Native", "TypeScript", "Expo"],
-    icon: <ShoppingBag size={22} />,
   },
   {
     title: "Django LMS",
-    domain: "github.com/mr-ahabib",
-    link: "https://github.com/mr-ahabib",
-    description:
-      "LMS backend with role-based access control, JWT authentication, Stripe payments, and REST APIs.",
+    domain: "mr-ahabib",
+    link: GITHUB_URL,
+    description: "LMS backend with role-based access, JWT auth, Stripe payments and REST APIs.",
     tags: ["Django", "Python", "Stripe", "MySQL"],
-    icon: <Server size={22} />,
   },
 ];
 
-/** Grid card — icon-led, no screenshot. */
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function Tags({ tags }: { tags: string[] }) {
   return (
-    <motion.a
-      href={project.link}
-      target="_blank"
-      rel="noopener noreferrer"
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px 0px" }}
-      transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
-      className="clip-hud group relative flex h-full min-h-[15rem] flex-col overflow-hidden border border-primary/40 bg-card/80 p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary [filter:drop-shadow(0_10px_22px_hsl(var(--primary)/0.12))] hover:[filter:drop-shadow(0_14px_28px_hsl(var(--primary)/0.28))]"
-    >
-      {/* sheen sweep on hover — same as the Download CV button */}
-      <span className="pointer-events-none absolute inset-0 z-10 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-
-      <div className="mb-3 flex items-center justify-between">
-        <div className="clip-hud-sm grid h-10 w-10 place-items-center bg-primary/12 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-          {project.icon}
-        </div>
-        {project.live ? (
-          <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-500">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            Live
-          </span>
-        ) : (
-          <span className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-            <Github size={12} />
-            Repo
-          </span>
-        )}
-      </div>
-
-      <h3 className="truncate font-display text-base font-bold text-foreground transition-colors group-hover:text-primary">
-        {project.title}
-      </h3>
-      <p className="mb-2 flex items-center gap-1.5 truncate font-mono text-[11px] text-primary/80">
-        {project.domain}
-        <ArrowUpRight size={11} className="shrink-0 opacity-60 transition-opacity group-hover:opacity-100" />
-      </p>
-      <p className="mb-4 line-clamp-2 flex-grow text-[13px] leading-relaxed text-muted-foreground">{project.description}</p>
-
-      <div className="mt-auto flex flex-wrap gap-1.5">
-        {project.tags.slice(0, 4).map((tag) => (
-          <span
-            key={tag}
-            className="clip-hud-sm border border-border/70 bg-secondary/50 px-2 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors group-hover:border-primary/40 group-hover:text-primary/90"
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
-    </motion.a>
+    <ul className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-muted-foreground">
+      {tags.map((tag) => (
+        <li key={tag}>{tag}</li>
+      ))}
+    </ul>
   );
 }
 
 export function Projects() {
   return (
-    <section id="projects" className="py-24 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 6 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-120px 0px" }}
-          className="text-center mb-14"
-        >
-          <div className="flex justify-center mb-3">
-            <span className="eyebrow">Portfolio</span>
-          </div>
-          <h2 className="text-3xl md:text-5xl font-display font-bold mb-4 text-foreground">
-            Featured <span className="text-gradient">Projects</span>
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-primary via-accent to-accent-2 mx-auto rounded-full" />
-        </motion.div>
-
-        {/* ── Live production systems ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 6 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-120px 0px" }}
-          className="mb-6 flex items-center gap-3"
-        >
-          <Radio size={15} className="text-primary" />
-          <span className="font-mono text-xs uppercase tracking-widest text-primary">// Live in production</span>
-          <span className="h-px flex-1 bg-gradient-to-r from-primary/50 to-transparent" />
-        </motion.div>
-
-        <div className="mb-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {LIVE_PROJECTS.map((p, i) => (
-            <ProjectCard key={p.title} project={{ ...p, live: true }} index={i} />
-          ))}
-        </div>
-
-        {/* ── Open source / side projects ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 6 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-120px 0px" }}
-          className="mb-6 flex items-center gap-3"
-        >
-          <Github size={15} className="text-primary" />
-          <span className="font-mono text-xs uppercase tracking-widest text-primary">// Open source &amp; builds</span>
-          <span className="h-px flex-1 bg-gradient-to-r from-primary/50 to-transparent" />
-        </motion.div>
-
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {PROJECTS.map((p, i) => (
-            <ProjectCard key={p.title + i} project={p} index={i} />
-          ))}
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 6 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-120px 0px" }}
-          className="text-center mt-14"
-        >
-          <a
-            href="https://github.com/mr-ahabib"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-border text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition-all duration-300 font-medium text-sm"
+    <Section
+      id="projects"
+      index="05"
+      label="Projects"
+      title="Projects"
+      lead="Things I built at work and on my own. The first four are live."
+      aside={
+        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+          <Github size={16} /> GitHub profile
+        </a>
+      }
+    >
+      <p className="eyebrow text-muted-foreground">Live products</p>
+      <div className="mt-4 grid gap-5 md:grid-cols-2 min-[1800px]:grid-cols-4">
+        {DEPLOYED.map((project, i) => (
+          <Reveal
+            key={project.title}
+            delay={i * 0.06}
+            className="h-full"
           >
-            <Github size={18} />
-            View all projects on GitHub
-          </a>
-        </motion.div>
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card group flex h-full flex-col p-6 sm:p-7"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
+                  {project.domain}
+                </span>
+                <ArrowUpRight
+                  size={18}
+                  className="text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                />
+              </div>
+              <h3 className="mt-4 text-2xl text-foreground transition-colors group-hover:text-primary">
+                {project.title}
+              </h3>
+              <p className="mb-6 mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                {project.description}
+              </p>
+              <Tags tags={project.tags} />
+            </a>
+          </Reveal>
+        ))}
       </div>
-    </section>
+
+      <p className="eyebrow mt-14 text-muted-foreground">Open source</p>
+      <div className="mt-4 grid gap-x-12 border-t border-border md:grid-cols-2 2xl:grid-cols-3">
+        {OPEN_SOURCE.map((project) => (
+          <Reveal key={project.title}>
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block h-full border-b border-border py-6"
+            >
+              <div className="flex items-baseline justify-between gap-3">
+                <h3 className="text-lg text-foreground transition-colors group-hover:text-primary">
+                  {project.title}
+                </h3>
+                <ArrowUpRight
+                  size={15}
+                  className="shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
+                />
+              </div>
+              <p className="mb-3 mt-2 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+              <Tags tags={project.tags} />
+            </a>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
   );
 }

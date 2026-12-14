@@ -1,162 +1,245 @@
-import { motion } from "framer-motion";
-import { BookOpen, FileText, ExternalLink, FileClock } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { SiGooglescholar, SiOrcid, SiSemanticscholar } from "react-icons/si";
+import { Reveal, Section } from "@/components/Section";
+import { CITATIONS, METRICS_AS_OF, ORCID_URL, SCHOLAR_URL, SEMANTIC_SCHOLAR_URL } from "@/lib/profile";
 
-const PUBLICATIONS = [
+const ME = "M. A. Habib";
+
+type PubType = "published" | "accepted";
+
+type Publication = {
+  year: number;
+  type: PubType;
+  title: string;
+  authors: string[];
+  venue: string;
+  tag: string;
+  detail?: string;
+  role: string;
+  citations?: number;
+  link: string;
+  linkLabel: string;
+};
+
+// Newest first. Mirrors the Google Scholar profile.
+const PUBLICATIONS: Publication[] = [
   {
+    year: 2026,
+    type: "published",
+    title: "RL-MR: Reinforcement Learning based Budget-Aware Sequential Pretrained Model Ranking",
+    authors: ["S. Mukta", ME, "M. T. Nayeem", "M. A. Islam"],
+    venue:
+      "Proc. 15th International Joint Conference on Natural Language Processing and 5th Conference of the Asia-Pacific Chapter of the ACL (Short Papers)",
+    tag: "IJCNLP-AACL",
+    detail: "pp. 540–551",
+    role: "Co-author",
+    link: "https://doi.org/10.18653/2026.aacl-short.36",
+    linkLabel: "DOI",
+  },
+  {
+    year: 2026,
+    type: "accepted",
+    title: "EGAL: Evidence-Grounded Multi-Agent Adversarial Learning at Inference Time for Research Ideation",
+    authors: ["R. Alvi", ME, "M. F. A. Sayeedi"],
+    venue: "Accepted, to appear in the ACL Anthology. Preprint: arXiv:2612.03867",
+    tag: "Accepted",
+    role: "Co-author",
+    link: "https://arxiv.org/abs/2612.03867",
+    linkLabel: "arXiv",
+  },
+  {
+    year: 2026,
+    type: "accepted",
+    title: "Entropy-Gated Dynamic Rectification for Object Hallucination in Large Vision-Language Models",
+    authors: ["R. Alvi", "M. A. Shuvo", ME, "M. F. A. Sayeedi"],
+    venue: "Accepted, to appear in the ACL Anthology. Preprint: arXiv:2611.04438",
+    tag: "Accepted",
+    role: "Co-author",
+    link: "https://arxiv.org/abs/2611.04438",
+    linkLabel: "arXiv",
+  },
+  {
+    year: 2025,
+    type: "published",
     title: "A Secure Blockchain Based Brain Tumor Prediction Model Using Swin Transformers",
-    authors: "Habib, M. A., Sarwar, M. W., Hasan, M., Mokaddis, M. A. — First Author",
-    venue: "INDUSCON 2025",
-    venueFullName: "IEEE/IAS International Conference on Industry Applications",
-    location: "Brazil",
-    year: "2025",
-    publisher: "IEEE",
-    icon: <BookOpen size={22} />,
+    authors: [ME, "M. W. Sarwar", "M. Hasan", "M. A. Mokaddis"],
+    venue: "2025 16th IEEE International Conference on Industry Applications (INDUSCON)",
+    tag: "IEEE INDUSCON",
+    detail: "pp. 1933–1940 · Brazil",
+    role: "First author",
+    citations: 1,
+    link: "https://doi.org/10.1109/INDUSCON66435.2025.11241940",
+    linkLabel: "DOI",
   },
   {
+    year: 2025,
+    type: "published",
     title: "ADDomics: Enhancing Multiomics Fusion with Autoencoders and Deep Neural Networks",
-    authors: "Habib, M. A., Alvi, R., Sarkar, S., Shuvo, M. A., Hasan, M., Azim, R. — First Author",
-    venue: "TENSYMP 2025",
-    venueFullName: "IEEE Region 10 Symposium",
-    location: "New Zealand",
-    year: "2025",
-    publisher: "IEEE",
-    icon: <FileText size={22} />,
+    authors: [ME, "R. Alvi", "S. Sarkar", "M. A. Shuvo", "M. Hasan", "R. Azim"],
+    venue: "2025 IEEE Region 10 Symposium (TENSYMP)",
+    tag: "IEEE TENSYMP",
+    detail: "pp. 1–8 · New Zealand",
+    role: "First author",
+    citations: 1,
+    link: "https://doi.org/10.1109/TENSYMP63728.2025.11144973",
+    linkLabel: "DOI",
   },
   {
+    year: 2024,
+    type: "published",
     title: "PyroVision: A Deep Learning Based Model for Wildfire Detection in Satellite Imagery",
-    authors: "Sifat, S. A., Hasan, M., Joy, S. B. N., Habib, M. A., Rahman, R. — Co-Author",
-    venue: "ICEEICT 2024",
-    venueFullName: "6th International Conference on Electrical Engineering and Information & Communication Technology",
-    location: "Dhaka, Bangladesh",
-    year: "2024",
-    publisher: "IEEE",
-    icon: <FileText size={22} />,
+    authors: ["S. A. Sifat", "M. Hasan", "S. B. N. Joy", ME, "R. Rahman"],
+    venue:
+      "2024 6th International Conference on Electrical Engineering and Information & Communication Technology (ICEEICT)",
+    tag: "IEEE ICEEICT",
+    detail: "pp. 705–710 · Dhaka, Bangladesh",
+    role: "Co-author",
+    citations: 5,
+    link: "https://doi.org/10.1109/ICEEICT62016.2024.10534576",
+    linkLabel: "DOI",
   },
 ];
 
 const UNDER_REVIEW = [
   {
-    title: "RL-MR: Reinforcement Learning for Dynamic Pretrained Model Ranking",
-    venue: "Under review at EMNLP",
-    role: "First Author",
-  },
-  {
     title: "ReinKEdit: A Reinforcement Learning for Knowledge Editing in Large Language Models",
     venue: "Under review at Pattern Recognition",
-    role: "First Author",
+    role: "First author",
   },
 ];
 
-export function Publications() {
+const FILTERS: { key: "all" | PubType; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "published", label: "Published" },
+  { key: "accepted", label: "Accepted" },
+];
+
+function Authors({ names }: { names: string[] }) {
   return (
-    <section id="publications" className="py-20 sm:py-24 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 6 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-120px 0px" }}
-          className="text-center mb-12 sm:mb-16"
-        >
-          <div className="flex justify-center mb-3">
-            <span className="eyebrow">Research</span>
-          </div>
-          <h2 className="text-3xl md:text-5xl font-display font-bold mb-4 text-foreground">
-            Research <span className="text-gradient">Publications</span>
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-primary via-accent to-accent-2 mx-auto rounded-full" />
-          <p className="text-muted-foreground mt-4 font-mono text-xs uppercase tracking-wider">
-            3 peer-reviewed IEEE papers · 2 under review
-          </p>
-          <a
-            href="https://scholar.google.com/citations?user=PSvun2MAAAAJ&hl=en"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
-          >
-            <BookOpen size={15} />
-            View on Google Scholar
-            <ExternalLink size={13} />
+    <>
+      {names.map((name, i) => (
+        <span key={name}>
+          {name === ME ? <strong className="font-semibold text-foreground">{name}</strong> : name}
+          {i < names.length - 1 ? ", " : ""}
+        </span>
+      ))}
+    </>
+  );
+}
+
+export function Publications() {
+  const [filter, setFilter] = useState<"all" | PubType>("all");
+  const count = (key: "all" | PubType) =>
+    key === "all" ? PUBLICATIONS.length : PUBLICATIONS.filter((p) => p.type === key).length;
+  const visible = PUBLICATIONS.filter((p) => filter === "all" || p.type === filter);
+
+  return (
+    <Section
+      id="publications"
+      index="03"
+      label="Publications"
+      title="Publications"
+      lead={`${PUBLICATIONS.length} papers and ${CITATIONS} citations so far (Google Scholar, ${METRICS_AS_OF}).`}
+      aside={
+        <div className="flex flex-wrap gap-2 lg:flex-col lg:items-start">
+          <a href={SCHOLAR_URL} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+            <SiGooglescholar size={15} /> Google Scholar
           </a>
-        </motion.div>
-
-        {/* IEEE-style reference list — papers rendered the way papers cite them */}
-        <ol className="mx-auto max-w-4xl space-y-7">
-          {PUBLICATIONS.map((pub, index) => {
-            const [names, role] = pub.authors.split(" — ");
-            return (
-              <motion.li
-                key={index}
-                initial={{ opacity: 0, y: 6 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-120px 0px" }}
-                transition={{ delay: index * 0.1 }}
-                className="group relative pl-14 sm:pl-16"
-              >
-                <span className="absolute left-0 top-0.5 font-mono text-base font-semibold text-primary/60 transition-colors duration-300 group-hover:text-primary">
-                  [{index + 1}]
-                </span>
-
-                <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
-                  {names},{" "}
-                  <span className="font-display font-semibold text-foreground transition-colors group-hover:text-primary">
-                    "{pub.title},"
-                  </span>{" "}
-                  in <em>{pub.venueFullName} ({pub.venue})</em>, {pub.location}: {pub.publisher},{" "}
-                  <span className="text-primary font-medium">{pub.year}</span>.
-                </p>
-
-                <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                  <span className="clip-hud-sm border border-primary/30 bg-primary/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-primary">
-                    {pub.venue}
-                  </span>
-                  {role && (
-                    <span className="clip-hud-sm border border-border/70 bg-secondary/50 px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
-                      {role}
-                    </span>
-                  )}
-                </div>
-
-                <span className="mt-4 block h-px w-full bg-gradient-to-r from-border/70 to-transparent" />
-              </motion.li>
-            );
-          })}
-        </ol>
-
-        {/* ── Under review ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 6 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-120px 0px" }}
-          className="mt-12 mb-5 flex items-center gap-3"
-        >
-          <FileClock size={15} className="text-primary" />
-          <span className="font-mono text-xs uppercase tracking-widest text-primary">// Under review</span>
-          <span className="h-px flex-1 bg-gradient-to-r from-primary/50 to-transparent" />
-        </motion.div>
-
-        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
-          {UNDER_REVIEW.map((paper, index) => (
-            <motion.div
-              key={paper.title}
-              initial={{ opacity: 0, y: 6 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-120px 0px" }}
-              transition={{ delay: index * 0.1 }}
-              className="group border-l-2 border-dashed border-primary/35 pl-5 transition-colors duration-300 hover:border-primary/70"
-            >
-              <h3 className="text-sm sm:text-base font-display font-bold text-foreground leading-snug mb-2">
-                {paper.title}
-              </h3>
-              <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                <span className="clip-hud-sm border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-primary">
-                  {paper.venue}
-                </span>
-                <span className="text-muted-foreground">{paper.role}</span>
-              </div>
-            </motion.div>
-          ))}
+          <a href={SEMANTIC_SCHOLAR_URL} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+            <SiSemanticscholar size={15} /> Semantic Scholar
+          </a>
+          <a href={ORCID_URL} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+            <SiOrcid size={15} /> ORCID
+          </a>
         </div>
+      }
+    >
+      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Filter publications">
+        {FILTERS.map((f) => (
+          <button
+            key={f.key}
+            type="button"
+            onClick={() => setFilter(f.key)}
+            aria-pressed={filter === f.key}
+            className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
+              filter === f.key
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-card text-muted-foreground hover:border-primary hover:text-primary"
+            }`}
+          >
+            {f.label} <span className="ml-1 font-mono text-xs opacity-70">{count(f.key)}</span>
+          </button>
+        ))}
       </div>
-    </section>
+
+      <ol className="space-y-4">
+        {visible.map((pub) => (
+          <li key={pub.title}>
+            <Reveal className="card card-hover group relative grid gap-x-8 gap-y-3 overflow-hidden p-5 sm:p-7 md:grid-cols-[4.5rem_minmax(0,1fr)] xl:grid-cols-[4.5rem_minmax(0,1fr)_12rem]">
+              <span
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-primary transition-transform duration-300 group-hover:scale-y-100"
+              />
+              <span className="font-display text-2xl font-semibold text-primary/70 transition-colors group-hover:text-primary">{pub.year}</span>
+
+              <div className="min-w-0">
+                <h3 className="font-display text-xl leading-snug text-foreground xl:text-[1.375rem]">
+                  <a
+                    href={pub.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-primary"
+                  >
+                    {pub.title}
+                  </a>
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <Authors names={pub.authors} />
+                </p>
+                <p className="mt-1 text-sm italic leading-relaxed text-muted-foreground">
+                  {pub.venue}
+                  {pub.detail && <span className="not-italic">, {pub.detail}</span>}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 md:col-start-2 xl:col-start-3 xl:flex-col xl:items-end xl:gap-2.5">
+                <span className="chip border-primary/30 bg-primary/5 font-medium text-primary">{pub.tag}</span>
+                <span className="chip">{pub.role}</span>
+                {pub.citations !== undefined && (
+                  <span className="chip">
+                    Cited by {pub.citations}
+                  </span>
+                )}
+                <a
+                  href={pub.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link inline-flex items-center gap-0.5 text-xs"
+                >
+                  {pub.linkLabel} <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </Reveal>
+          </li>
+        ))}
+      </ol>
+
+      {filter === "all" && (
+        <Reveal className="mt-10">
+          <p className="eyebrow text-muted-foreground">Under review</p>
+          <ul className="mt-4 space-y-4">
+            {UNDER_REVIEW.map((paper) => (
+              <li key={paper.title} className="border-l-2 border-dashed border-primary/40 pl-5">
+                <h3 className="font-display text-lg leading-snug text-foreground">{paper.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {paper.venue} · {paper.role}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      )}
+    </Section>
   );
 }

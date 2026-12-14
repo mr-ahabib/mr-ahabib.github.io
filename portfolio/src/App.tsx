@@ -21,10 +21,10 @@ function App() {
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="dark"
-      forcedTheme="dark"
+      defaultTheme="light"
+      forcedTheme="light"
       enableSystem={false}
-      themes={["dark"]}
+      themes={["light"]}
       disableTransitionOnChange
     >
       <QueryClientProvider client={queryClient}>

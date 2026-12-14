@@ -37,25 +37,24 @@ The recent commit history ("path fixed") is entirely about getting this base-pat
 
 ## Portfolio architecture
 
-- Single route (`/`) rendering `src/pages/Portfolio.tsx`, which composes ordered section components from `src/components/sections/` (Hero, About, Experience, Education, Skills, Services, Projects, Achievements, Publications, Contact) plus `layout/Navbar`, `layout/Footer`, a global `AnimatedBackground`, and the floating `Chatbot`.
-- **The personal/content data (job titles, projects, publications, etc.) is hardcoded inside the section components and the Chatbot's `getResponse`.** Updating the portfolio's content means editing those component files directly — there is no CMS or data file.
+- The site is a **research portfolio** (converted from a developer portfolio in Dec 2026). Single route (`/`) rendering `src/pages/Portfolio.tsx`, which composes ordered section components from `src/components/sections/`: Hero, About, Research (interests), Publications, Experience, Projects ("Applied systems"), Education, Skills, Honours, Contact — plus `layout/Navbar`, `layout/Footer`, and the floating rule-based `Chatbot`.
+- **Content is hardcoded inside the section components and the Chatbot's `getResponse`.** Shared links, research-interest labels and Google Scholar metrics live in `src/lib/profile.ts` (`CITATIONS`, `METRICS_AS_OF` — update both when Scholar changes). The publication list in `sections/Publications.tsx` mirrors the Google Scholar profile; the Hero metrics and the Chatbot's publication answer must be kept in sync with it by hand.
+- `components/ProfileLinks.tsx` is the single list of external profiles (Google Scholar, Semantic Scholar, ORCID, LinkedIn, GitHub), reused by Hero, Contact and Footer. Add or change a profile there.
+- **Copy tone:** the user wants the text to read as written by a person, not AI — short plain first-person sentences, concrete facts, no em-dash flourishes or marketing phrasing.
+- `components/Section.tsx` provides the shared `Section` wrapper (sticky label column + content) and the `Reveal` fade-in. New sections should use it.
 - UI is **shadcn/ui (new-york style)** in `src/components/ui/` over Radix primitives. `components.json` defines aliases; `@/*` → `src/*`.
-- Styling is **Tailwind CSS v4** (via `@tailwindcss/vite`, no `tailwind.config.js`). Theme tokens are HSL CSS variables in `src/index.css`. Fonts: **Sora** (`--font-display`, headings), **Inter** (`--font-sans`, body), **JetBrains Mono** (`--font-mono`, labels/HUD text).
-- Animations use **framer-motion**; the Skills radar uses **recharts**; data-fetching scaffolding uses `@tanstack/react-query` (client is set up but there's no real API).
-- React 19, Vite 7, wouter for routing.
+- Styling is **Tailwind CSS v4** (via `@tailwindcss/vite`, no `tailwind.config.js`). Theme tokens are HSL CSS variables in `src/index.css`.
+- Animations use **framer-motion** (subtle fades only). React 19, Vite 7, wouter for routing. `lenis` and `recharts` remain in `package.json` but the page no longer uses them directly.
 
 ## Design system (visual conventions)
 
-The whole portfolio follows one deliberate look: **glossy-blue, neon, cyberpunk — dark-first**. All of it is token/utility-driven in `src/index.css`, so match these conventions when adding or editing UI rather than inventing new styles.
+The look is **light, professional, academic** — ink on warm paper with a single deep-blue accent. The earlier dark neon/cyberpunk design (terminal hero, particle background, HUD cut corners, bug game, mascot, splash screen) was removed at the user's request; do not reintroduce it.
 
-- **Theme:** dark is default; light/dark toggle via `next-themes` (`attribute="class"`, wired in `App.tsx`). Dark tokens live under `:root, .dark`; light under `.light`. `@custom-variant dark` makes `dark:` utilities respond to the class. Every component must read correct in **both** themes — use tokens (`bg-card`, `text-foreground`, `border-primary`…), never hardcoded `bg-white`/`text-white` (removing those was most of the redesign).
-- **Palette (theme-split by design):** dark mode = neon terminal (primary electric cyan, accent teal, accent-2 spring green on deep teal-black); light mode = engineering blueprint (primary indigo ink, accent azure, accent-2 drafting teal on cool paper with a drafting-grid overlay). The two modes are intentionally different worlds. Gradients are 3-stop: `from-primary via-accent to-accent-2`. Gradient-filled buttons use `text-primary-foreground`, never `text-white`.
-- **NO diffuse background glow** — this is an explicit, repeated user rule. No large blurred `box-shadow` blooms (`0 0 40px`), radial glow blobs, `-inset blur` halos, or glowing grid backdrops behind content. See the `portfolio-visual-style` memory.
-- **Neon EDGE glow is wanted** — a tight glow hugging outlines. Use the `.neon-glow` / `.neon-glow-sm` utilities (defined in `index.css`), not ad-hoc big shadows.
-- **Reusable utilities in `index.css`** (prefer these): `.eyebrow` (mono `// LABEL` section kicker), `.text-gradient` (blue→azure heading text), `.glass-card`, `.clip-hud` / `.clip-hud-sm` (angular cut-corner HUD shape), `.neon-glow*`, `.neon-text`, and the `holo-scanbar` / `holo-flicker` / `holo-scanlines` keyframes (holographic/CRT effects). All respect `prefers-reduced-motion` where relevant.
-- **Section pattern:** centered `.eyebrow` + gradient heading + gradient divider, then content in **neon-bordered glass cards** (`border-primary/… bg-card/80 backdrop-blur` + `.neon-glow-sm`) with a top-right HUD corner bracket, cut-corner icon tiles (`.clip-hud-sm`), and mono meta/labels.
-- **Notable custom pieces:** `components/HeroTerminal.tsx` (looping token-streamed terminal intro; renders all lines at fixed height so the panel never resizes), the `AnimatedBackground` canvas particle-network (theme-aware, reads accent color via a probe element), and the Skills capability **radar** chart.
-- The persistent memory `portfolio-visual-style` records the glossy-blue / neon-edge rules.
+- **Theme:** light only. `next-themes` is forced to `light` in `App.tsx`; tokens are defined once on `:root` in `index.css`. Use tokens (`bg-card`, `text-foreground`, `border-border`, `text-primary`…), not hardcoded colours.
+- **Full-width layout:** every band uses `.container-wide` (fluid gutters, capped at 1840px) so content spans the screen — do not add `max-w-6xl`/`max-w-7xl` page containers. Keep prose readable by splitting wide areas into columns rather than letting lines run long.
+- **Fonts:** **Source Serif 4** (`--font-display`, headings), **Inter** (`--font-sans`, body), **JetBrains Mono** (`--font-mono`, small meta labels and dates).
+- **Utilities in `index.css`** (prefer these): `.container-wide`, `.eyebrow` (mono uppercase kicker), `.chip`, `.link`, `.btn` + `.btn-primary` / `.btn-outline`.
+- **Section pattern:** `Section` with a numbered eyebrow, serif title and optional lead on the left; content on the right as hairline-divided rows or flat bordered cards. No glows, gradients-as-decoration, or heavy shadows.
 
 ## TypeScript
 

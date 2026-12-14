@@ -1,13 +1,12 @@
 /* Fonts are loaded via <link> in index.html (faster than a CSS @import). */
 @import "tailwindcss";
 
-/* Class-based dark mode driven by next-themes (attribute="class") */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: 'Inter', sans-serif;
-  --font-display: 'Sora', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Source Serif 4', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -22,7 +21,6 @@
   --color-accent-2: hsl(var(--accent-2));
   --color-destructive: hsl(var(--destructive));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-bug: hsl(var(--bug));
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
@@ -32,408 +30,137 @@
   --color-popover-foreground: hsl(var(--popover-foreground));
 }
 
-/* ---- Dark theme (default): pure-black minimal — electric cyan on #0a0a0a
-   with violet and amber as the supporting cast (ayushcmd.me-inspired). ---- */
-:root,
-.dark {
-  --background: 0 0% 4%; /* original pure-black #0a0a0a */
-  --foreground: 0 0% 96%;   /* #F5F5F5 */
-
-  --card: 0 0% 7%;          /* original card dark-grey */
-  --card-foreground: 0 0% 96%;
-
-  --popover: 0 0% 6%;
-  --popover-foreground: 0 0% 96%;
-
-  /* developer slate-teal #76ABAE */
-  --primary: 182 25% 57%;
-  --primary-foreground: 0 0% 4%;
-
-  --secondary: 0 0% 11%;
-  --secondary-foreground: 0 0% 96%;
-
-  --muted: 0 0% 10%;
-  --muted-foreground: 215 10% 65%;
-
-  /* developer off-white #F5F5F5 */
-  --accent: 0 0% 96%;
-  --accent-foreground: 0 0% 4%;
-  /* developer slate-teal #76ABAE */
-  --accent-2: 182 25% 57%;
-
-  --destructive: 0 72% 55%;
-  --destructive-foreground: 210 40% 98%;
-
-  /* the easter-egg bug — warm amber, a friendly contrast to the cyan UI */
-  --bug: 38 96% 58%;
-
-  --border: 0 0% 14%;
-  --input: 0 0% 14%;
-  --ring: 182 25% 57%;
-
-  --radius: 0.75rem;
-}
-
-/* ---- Light theme: developer blueprint (off-white base with teal/gray contrast) ---- */
-.light {
-  --background: 0 0% 96%; /* #F5F5F5 */
-  --foreground: 214 15% 22%; /* #303841 */
+/* ---- Light, academic theme: ink on paper with one deep-blue accent ---- */
+:root {
+  --background: 40 20% 98.5%; /* warm paper */
+  --foreground: 222 32% 12%;  /* ink */
 
   --card: 0 0% 100%;
-  --card-foreground: 214 15% 22%;
+  --card-foreground: 222 32% 12%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 214 15% 22%;
+  --popover-foreground: 222 32% 12%;
 
-  --primary: 182 30% 36%; /* high-contrast developer teal */
+  --primary: 221 64% 33%;     /* scholarly blue */
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 214 15% 88%;
-  --secondary-foreground: 214 15% 22%;
+  --secondary: 220 20% 95%;
+  --secondary-foreground: 222 32% 16%;
 
-  --muted: 214 15% 88%;
-  --muted-foreground: 214 15% 45%;
+  --muted: 220 20% 95%;
+  --muted-foreground: 220 10% 38%;
 
-  --accent: 214 15% 35%; /* high-contrast developer gray/charcoal */
-  --accent-foreground: 0 0% 100%;
-  --accent-2: 182 30% 36%;
+  --accent: 220 20% 95%;
+  --accent-foreground: 222 32% 16%;
+  --accent-2: 221 64% 33%;
 
-  --destructive: 0 84% 55%;
-  --destructive-foreground: 210 40% 98%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
 
-  --bug: 32 92% 46%;
+  --border: 220 16% 87%;
+  --input: 220 16% 82%;
+  --ring: 221 64% 33%;
 
-  --border: 214 15% 82%;
-  --input: 214 15% 82%;
-  --ring: 182 30% 36%;
-
-  --radius: 0.75rem;
+  --radius: 0.5rem;
 }
 
 @layer base {
   * {
     @apply border-border;
   }
-  /* CursorGlow adds this class when the glass-lens pointer is active */
-  .custom-cursor,
-  .custom-cursor * {
-    cursor: none !important;
-  }
   html {
-    /* NOTE: no `scroll-behavior: smooth` here — Lenis drives scrolling in JS and
-       CSS smooth-scroll fights it, producing the choppy/laggy feel. Lenis toggles
-       `scroll-behavior: auto` via its own classes (see below). */
     background-color: hsl(var(--background));
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    /* GPU-accelerated momentum scroll — feels like 120Hz */
-    -webkit-overflow-scrolling: touch;
-    scroll-padding-top: 72px; /* offset for fixed navbar */
-    overscroll-behavior-y: none; /* prevents scroll-bounce jank at top/bottom */
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px; /* offset for the fixed navbar */
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
-  html::-webkit-scrollbar {
-    display: none; /* Hide Chrome/Safari scrollbar */
-  }
-
-  /* --- Lenis smooth-scroll engine hooks (official recommended CSS) --- */
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important; /* hand full control to Lenis's RAF loop */
-  }
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain; /* nested scrollers (chatbot, drawers) stay native */
-  }
-  .lenis.lenis-stopped {
-    overflow: hidden; /* used while the splash screen is up */
-  }
-  .lenis.lenis-smooth iframe {
-    pointer-events: none;
-  }
   body {
-    background: transparent;
-    @apply text-foreground antialiased font-sans selection:bg-primary/30 selection:text-primary-foreground;
+    @apply bg-background text-foreground antialiased font-sans selection:bg-primary/15;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    @apply tracking-tight font-bold;
+    @apply tracking-tight font-semibold;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 }
 
 @layer utilities {
-  /* Techy uppercase label that sits above a section heading */
+  /* Full-bleed page container: content spans the whole screen with fluid
+     gutters, capped only on very large displays. */
+  .container-wide {
+    width: 100%;
+    max-width: 1840px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4.5vw, 5.5rem);
+  }
+
+  /* Small mono kicker above headings / used for meta labels */
   .eyebrow {
     font-family: var(--font-mono);
-    @apply inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary;
-  }
-  .eyebrow::before {
-    content: "//";
-    @apply text-primary/50;
+    @apply text-[11px] font-medium uppercase tracking-[0.16em] text-primary;
   }
 
-  /* Dark-glass card — adapts to theme via tokens */
-  .glass-card {
-    background: hsl(var(--card) / 0.65);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid hsl(var(--border));
-    border-radius: 1rem;
-    box-shadow: 0 1px 2px hsl(0 0% 0% / 0.2);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-  }
-  .glass-card:hover {
-    border-color: hsl(var(--primary) / 0.45);
-    box-shadow: 0 10px 34px hsl(var(--primary) / 0.14);
+  /* Quiet tag / chip */
+  .chip {
+    @apply inline-flex items-center rounded-full border border-border bg-card px-2.5 py-1 text-xs text-muted-foreground;
   }
 
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-accent-2;
-    background-size: 200% 100%;
-    animation: gradient-pan 7s ease-in-out infinite;
+  /* Text link with an underline that inks in on hover */
+  .link {
+    @apply text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary;
   }
 
-  /* Tight neon edge glow that hugs the outline (NOT a diffuse background bloom),
-     layered with realistic glass lighting: a hairline top highlight (light
-     catching the pane) and a soft grounded shadow beneath for physical depth. */
-  .neon-glow {
-    box-shadow:
-      inset 0 1px 0 hsl(var(--foreground) / 0.08),
-      0 0 2px hsl(var(--primary)),
-      0 0 12px hsl(var(--primary) / 0.45),
-      0 18px 36px -18px hsl(222 60% 2% / 0.6);
+  /* Flat card that lifts slightly on hover */
+  .card {
+    @apply rounded-xl border border-border bg-card;
+    box-shadow: 0 1px 2px hsl(222 32% 12% / 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   }
-  .neon-glow-sm {
-    box-shadow:
-      inset 0 1px 0 hsl(var(--foreground) / 0.07),
-      0 0 1px hsl(var(--primary)),
-      0 0 7px hsl(var(--primary) / 0.4),
-      0 14px 28px -16px hsl(222 60% 2% / 0.5);
-  }
-  /* Neon text glow for headings/labels */
-  .neon-text {
-    filter: drop-shadow(0 0 7px hsl(var(--primary) / 0.55));
+  a.card:hover,
+  .card-hover:hover {
+    border-color: hsl(var(--primary) / 0.5);
+    box-shadow: 0 14px 30px -16px hsl(221 64% 33% / 0.28);
+    transform: translateY(-2px);
   }
 
-  /* ---- Light mode reads as clean editorial print, not neon: cards get real
-     paper elevation (soft grey shadow + white top edge) and quiet hairline
-     borders. Hover still inks the border in primary. ---- */
-  .light .neon-glow,
-  .light .neon-glow-sm {
-    box-shadow:
-      inset 0 1px 0 hsl(0 0% 100% / 0.9),
-      0 1px 2px hsl(224 45% 20% / 0.06),
-      0 14px 34px -14px hsl(224 45% 20% / 0.18);
-  }
-  .light .neon-glow:not(:hover),
-  .light .neon-glow-sm:not(:hover) {
-    border-color: hsl(222 28% 86%);
-  }
-  .light .neon-text {
-    filter: none;
+  /* Fine dot grid behind the hero, fading out toward the text */
+  .hero-backdrop {
+    background-image: radial-gradient(hsl(var(--primary) / 0.16) 1px, transparent 1.5px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 85% 20%, #000 10%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 80% at 85% 20%, #000 10%, transparent 75%);
   }
 
-  /* Futuristic HUD button shape — cut top-left and bottom-right corners */
-  .clip-hud {
-    clip-path: polygon(
-      12px 0,
-      100% 0,
-      100% calc(100% - 12px),
-      calc(100% - 12px) 100%,
-      0 100%,
-      0 12px
-    );
-  }
-  /* Smaller cut for compact controls (nav panel, toggle) */
-  .clip-hud-sm {
-    clip-path: polygon(
-      8px 0,
-      100% 0,
-      100% calc(100% - 8px),
-      calc(100% - 8px) 100%,
-      0 100%,
-      0 8px
-    );
+  /* Soft blue wash at the top of the page */
+  .hero-wash {
+    background:
+      radial-gradient(60% 70% at 88% 0%, hsl(221 80% 60% / 0.13), transparent 70%),
+      radial-gradient(45% 55% at 0% 100%, hsl(200 80% 55% / 0.07), transparent 70%),
+      linear-gradient(to bottom, hsl(220 40% 97%), hsl(var(--background)));
   }
 
-  /* Seamless section-to-section flow with transparent backgrounds */
-  section {
-    background: transparent !important;
-    /* Promote each section to its own GPU compositor layer for smooth repaints */
-    transform: translateZ(0);
-    will-change: auto;
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors;
   }
-
-  /* ---- Holographic avatar projection ---- */
-  .holo-scanlines {
-    background-image: repeating-linear-gradient(
-      to bottom,
-      hsl(var(--primary) / 0.12) 0px,
-      hsl(var(--primary) / 0.12) 1px,
-      transparent 2px,
-      transparent 4px
-    );
+  .btn-primary {
+    @apply border-primary bg-primary text-primary-foreground hover:bg-primary/90;
+    box-shadow: 0 8px 20px -10px hsl(221 64% 33% / 0.6);
   }
-  .holo-scanbar {
-    animation: holo-scanbar 3.4s ease-in-out infinite;
+  .btn-outline {
+    @apply border-input bg-card text-foreground hover:border-primary hover:text-primary;
   }
-  .holo-flicker {
-    animation: holo-flicker 5s ease-in-out infinite;
-  }
-}
-
-@keyframes holo-scanbar {
-  0% { top: -12%; opacity: 0; }
-  12% { opacity: 0.8; }
-  88% { opacity: 0.8; }
-  100% { top: 108%; opacity: 0; }
-}
-
-/* Mobile road — flowing lane dashes down the vertical road */
-@keyframes roadDashY {
-  from { background-position-y: 0; }
-  to { background-position-y: 26px; }
-}
-
-/* Radar/road marker ping — a ring pulsing outward from a stop */
-@keyframes acadPing {
-  0% { box-shadow: 0 0 0 0 currentColor; opacity: 0.5; }
-  70%, 100% { box-shadow: 0 0 0 12px currentColor; opacity: 0; }
-}
-
-/* Slow left↔right sweep for gradient text */
-@keyframes gradient-pan {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-/* 3D wireframe cube — slow tumble on a fixed axis tilt */
-@keyframes cube-spin {
-  from { transform: rotateX(-22deg) rotateY(0deg); }
-  to { transform: rotateX(-22deg) rotateY(360deg); }
-}
-.cube-spin {
-  animation: cube-spin 20s linear infinite;
-  transform-style: preserve-3d;
-}
-
-@keyframes holo-flicker {
-  0%, 100% { opacity: 0.94; }
-  48% { opacity: 1; }
-  50% { opacity: 0.86; }
-  52% { opacity: 1; }
-  91% { opacity: 1; }
-  92% { opacity: 0.8; }
-  93% { opacity: 1; }
-}
-
-/* ---- Bug-hunt easter egg ---- */
-.bug-legs {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.bug-legs-a {
-  animation: bug-legs-a 0.16s linear infinite;
-}
-.bug-legs-b {
-  animation: bug-legs-b 0.16s linear infinite;
-}
-[data-walking="false"] .bug-legs-a,
-[data-walking="false"] .bug-legs-b {
-  animation-play-state: paused;
-}
-.hammer-idle {
-  transform: rotate(-20deg);
-}
-.hammer-swing {
-  animation: hammer-swing 0.32s ease-in-out;
-}
-.bug-splat {
-  animation:
-    bug-splat-in 0.25s ease-out,
-    bug-splat-out 0.6s ease-in 3.4s forwards;
-}
-.bug-impact {
-  animation: bug-impact 0.45s ease-out forwards;
-}
-.bug-leg-twitch {
-  transform-box: fill-box;
-  transform-origin: 0% 50%;
-  animation: bug-leg-twitch 0.5s ease-in-out 2;
-}
-.bug-bubble {
-  animation: bug-bubble-in 0.18s ease-out;
-}
-@keyframes bug-bubble-in {
-  from { opacity: 0; }
-}
-
-/* A bug is gnawing this text — glitchy, non-destructive "chomp". */
-.bug-chomp {
-  animation: bug-chomp 0.95s ease-in-out;
-  text-decoration: line-through wavy hsl(var(--bug));
-  text-decoration-thickness: 1.5px;
-}
-@keyframes bug-chomp {
-  0%   { opacity: 1;   transform: translateX(0); color: inherit; letter-spacing: normal; }
-  15%  { opacity: 0.7; transform: translateX(-1px) skewX(-2deg); color: hsl(var(--bug)); }
-  30%  { opacity: 0.35; transform: translateX(2px); letter-spacing: 0.5px; filter: blur(0.6px); }
-  45%  { opacity: 0.55; transform: translateX(-2px) skewX(3deg); }
-  60%  { opacity: 0.3;  transform: translateX(1px); letter-spacing: -0.5px; }
-  80%  { opacity: 0.75; transform: translateX(-1px); color: hsl(var(--bug)); }
-  100% { opacity: 1;   transform: translateX(0); color: inherit; letter-spacing: normal; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bug-chomp { animation: none; }
-}
-
-@keyframes bug-legs-a {
-  0%, 100% { transform: rotate(9deg); }
-  50% { transform: rotate(-9deg); }
-}
-@keyframes bug-legs-b {
-  0%, 100% { transform: rotate(-9deg); }
-  50% { transform: rotate(9deg); }
-}
-@keyframes hammer-swing {
-  0% { transform: rotate(-20deg); }
-  35% { transform: rotate(-100deg); }
-  65% { transform: rotate(14deg); }
-  100% { transform: rotate(-20deg); }
-}
-@keyframes bug-splat-in {
-  0% { transform: scale(0.3); opacity: 0; }
-  55% { transform: scale(1.25); opacity: 1; }
-  100% { transform: scale(1); }
-}
-@keyframes bug-splat-out {
-  to { opacity: 0; transform: scale(0.9); }
-}
-@keyframes bug-impact {
-  from { transform: scale(0.2); opacity: 0.9; }
-  to { transform: scale(1.9); opacity: 0; }
-}
-@keyframes bug-leg-twitch {
-  0%, 100% { transform: rotate(0deg); }
-  40% { transform: rotate(24deg); }
-  70% { transform: rotate(-9deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .holo-scanbar,
-  .holo-flicker,
-  .cube-spin,
-  .text-gradient,
-  .bug-legs-a,
-  .bug-legs-b {
-    animation: none;
+  html {
+    scroll-behavior: auto;
   }
-}
-
-@keyframes scan-laser {
-  0%, 100% { top: 6%; opacity: 0.15; }
-  50% { top: 94%; opacity: 0.85; }
+  a.card:hover,
+  .card-hover:hover {
+    transform: none;
+  }
 }
