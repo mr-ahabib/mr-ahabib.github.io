@@ -70,7 +70,7 @@ export function Chatbot() {
       return "Ahashan completed his B.Sc. in CSE from United International University with a CGPA of 3.62. He also studied at Govt. Azizul Haque College (HSC).";
     }
     if (text.match(/\b(publication|research|paper)\b/)) {
-      return "Ahashan has 6 research papers on Google Scholar: RL-MR on budget-aware pretrained model ranking (IJCNLP-AACL 2026); two accepted 2026 papers that are on arXiv until the proceedings are out — EGAL (multi-agent research ideation) and Entropy-Gated Dynamic Rectification (object hallucination in vision-language models); and three IEEE papers — Brain Tumor Prediction with Swin Transformers (INDUSCON 2025), ADDomics multiomics fusion (TENSYMP 2025) and PyroVision wildfire detection (ICEEICT 2024). ReinKEdit is under review at Pattern Recognition. Full profile: scholar.google.com/citations?user=PSvun2MAAAAJ";
+      return "Ahashan has 6 research papers on Google Scholar: RL-MR on budget-aware pretrained model ranking (IJCNLP-AACL 2026); two accepted papers that are on arXiv until the proceedings are out — EGAL (multi-agent research ideation, EACL) and Entropy-Gated Dynamic Rectification (object hallucination in vision-language models, WACV); and three IEEE papers — Brain Tumor Prediction with Swin Transformers (INDUSCON 2025), ADDomics multiomics fusion (TENSYMP 2025) and PyroVision wildfire detection (ICEEICT 2024). ReinKEdit is under review at Pattern Recognition. Full profile: scholar.google.com/citations?user=PSvun2MAAAAJ";
     }
     if (text.match(/\b(scholar|citation|citations)\b/)) {
       return "Ahashan's work has 7 citations on Google Scholar (Dec 2026). Profile: scholar.google.com/citations?user=PSvun2MAAAAJ";

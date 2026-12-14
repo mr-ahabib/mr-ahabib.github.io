@@ -20,9 +20,10 @@ export function About() {
             at IJCNLP-AACL 2026.
           </p>
           <p>
-            This year two more papers with my co-authors were accepted. One is about object
-            hallucination in vision-language models, the other is a multi-agent method for
-            generating research ideas. They are on arXiv until the proceedings come out.
+            This year two more papers with my co-authors were accepted. The WACV paper is about
+            object hallucination in vision-language models. The EACL paper is a multi-agent
+            method for generating research ideas. Both are on arXiv until the proceedings come
+            out.
           </p>
           <p>
             My full-time job is engineering. At As-Sunnah Foundation I build LLM and RAG
