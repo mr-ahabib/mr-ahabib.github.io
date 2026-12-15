@@ -39,6 +39,7 @@ The recent commit history ("path fixed") is entirely about getting this base-pat
 
 - The site is a **research portfolio** (converted from a developer portfolio in Dec 2026). Single route (`/`) rendering `src/pages/Portfolio.tsx`, which composes ordered section components from `src/components/sections/`: Hero, About, Research (interests), Publications, Experience, Projects ("Applied systems"), Education, Skills, Honours, Contact — plus `layout/Navbar`, `layout/Footer`, and the floating rule-based `Chatbot`.
 - **Content is hardcoded inside the section components and the Chatbot's `getResponse`.** Shared links, research-interest labels and Google Scholar metrics live in `src/lib/profile.ts` (`CITATIONS`, `METRICS_AS_OF` — update both when Scholar changes). The publication list in `sections/Publications.tsx` mirrors the Google Scholar profile; the Hero metrics and the Chatbot's publication answer must be kept in sync with it by hand.
+- `components/Logo.tsx` is the site logo, chosen by the user from a sheet of options: a "neural chip" mark (a chip whose side pins fan out to network nodes, drawn with strokes in `currentColor`) beside the stacked AHASHAN / HABIB wordmark in Space Grotesk. `public/favicon.svg` is a simplified version of the same mark; change the two together.
 - `components/ProfileLinks.tsx` is the single list of external profiles (Google Scholar, Semantic Scholar, ORCID, LinkedIn, GitHub), reused by Hero, Contact and Footer. Add or change a profile there.
 - **Copy tone:** the user wants the text to read as written by a person, not AI — short plain first-person sentences, concrete facts, no em-dash flourishes or marketing phrasing.
 - `components/Section.tsx` provides the shared `Section` wrapper (sticky label column + content) and the `Reveal` fade-in. New sections should use it.
@@ -53,8 +54,11 @@ The look is **light, professional, academic** — ink on warm paper with a singl
 - **Theme:** light only. `next-themes` is forced to `light` in `App.tsx`; tokens are defined once on `:root` in `index.css`. Use tokens (`bg-card`, `text-foreground`, `border-border`, `text-primary`…), not hardcoded colours.
 - **Full-width layout:** every band uses `.container-wide` (fluid gutters, capped at 1840px) so content spans the screen — do not add `max-w-6xl`/`max-w-7xl` page containers. Keep prose readable by splitting wide areas into columns rather than letting lines run long.
 - **Fonts:** **Source Serif 4** (`--font-display`, headings), **Inter** (`--font-sans`, body), **JetBrains Mono** (`--font-mono`, small meta labels and dates).
-- **Utilities in `index.css`** (prefer these): `.container-wide`, `.eyebrow` (mono uppercase kicker), `.chip`, `.link`, `.btn` + `.btn-primary` / `.btn-outline`.
-- **Section pattern:** `Section` with a numbered eyebrow, serif title and optional lead on the left; content on the right as hairline-divided rows or flat bordered cards. No glows, gradients-as-decoration, or heavy shadows.
+- **Utilities in `index.css`** (prefer these): `.container-wide`, `.eyebrow` (mono uppercase kicker), `.chip`, `.link`, `.card` / `.card-hover`, `.btn` + `.btn-primary` / `.btn-outline`, `.band-dark`, `.text-gradient`, `.marker`.
+- **Section pattern:** `Section` with a numbered eyebrow, serif title, optional lead and an outlined ghost numeral on the left; content on the right as `.card`s.
+- **Navy bands:** `.band-dark` re-points the colour tokens, so anything token-styled inside turns dark automatically. Used for the hero metrics band and the Contact section (`<Section dark>`), which runs into the navy footer. Keep it to those; the page is otherwise light.
+- **Accents:** blue→azure gradient is used sparingly (`.text-gradient` on the hero name, `.btn-primary`, research icon tiles); `.marker` underlines key phrases in the hero.
+- **Hero photo:** a plain 4:5 framed photo with a one-line caption under it. The user chose this from a sheet of options after finding a tilted gradient backing card with floating info cards odd, so do not tilt it or float things over it.
 
 ## TypeScript
 

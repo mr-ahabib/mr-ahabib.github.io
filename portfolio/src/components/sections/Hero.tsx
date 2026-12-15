@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
+import { Download, Mail, MapPin } from "lucide-react";
 import { ProfileLinks } from "@/components/ProfileLinks";
 import { CITATIONS, CV_URL, INTERESTS, METRICS_AS_OF } from "@/lib/profile";
 
 const METRICS = [
-  { value: "6", label: "Peer-reviewed papers", note: "4 published · 2 accepted" },
-  { value: "2", label: "First-author papers", note: "IEEE, 2025" },
-  { value: String(CITATIONS), label: "Citations", note: `Google Scholar, ${METRICS_AS_OF}` },
-  { value: "4", label: "Live AI products", note: "LLM · RAG · OCR" },
+  { value: 6, label: "Peer-reviewed papers", note: "4 published · 2 accepted" },
+  { value: 2, label: "First-author papers", note: "IEEE, 2025" },
+  { value: CITATIONS, label: "Citations", note: `Google Scholar, ${METRICS_AS_OF}` },
+  { value: 4, label: "Live AI products", note: "LLM · RAG · OCR" },
 ];
+
+const VENUES = ["IJCNLP-AACL", "EACL", "WACV", "IEEE INDUSCON", "IEEE TENSYMP", "IEEE ICEEICT"];
 
 export function Hero() {
   const [imageError, setImageError] = useState(false);
@@ -30,14 +32,15 @@ export function Hero() {
               <span className="h-px w-8 bg-primary" aria-hidden="true" />
               AI Researcher &amp; Engineer
             </p>
-            <h1 className="mt-5 text-[2.75rem] leading-[1.02] text-foreground sm:text-6xl lg:text-7xl 2xl:text-[5.5rem]">
-              Md. Ahashan <em className="font-medium text-primary">Habib</em>
+            <h1 className="mt-5 text-[2.9rem] leading-[1] text-foreground sm:text-6xl lg:text-7xl xl:text-[5.25rem] 2xl:text-[6.25rem]">
+              Md. Ahashan <em className="text-gradient font-medium">Habib</em>
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80 sm:text-xl sm:leading-relaxed 2xl:max-w-3xl 2xl:text-2xl 2xl:leading-relaxed">
-              I work on large language models: editing what they know, picking the right
-              pretrained model on a budget, and cutting down hallucination in vision-language
-              models. By day I build LLM and RAG products at As-Sunnah Foundation.
+              I work on large language models: <span className="marker">editing what they know</span>,
+              picking the right pretrained model on a budget, and{" "}
+              <span className="marker">cutting down hallucination</span> in vision-language models.
+              By day I build LLM and RAG products at As-Sunnah Foundation.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
@@ -58,7 +61,7 @@ export function Hero() {
               {INTERESTS.map((interest) => (
                 <li
                   key={interest}
-                  className="rounded-full bg-primary/[0.07] px-3 py-1.5 text-[13px] font-medium text-primary"
+                  className="rounded-full border border-primary/15 bg-card/70 px-3 py-1.5 text-[13px] font-medium text-primary backdrop-blur-sm"
                 >
                   {interest}
                 </li>
@@ -80,70 +83,70 @@ export function Hero() {
             <ProfileLinks className="mt-8 border-t border-border pt-6" />
           </motion.div>
 
-          {/* Portrait */}
-          <motion.div
+          {/* Portrait: a plain framed photo with a one-line caption. The user picked this over
+              tilted, round, arch and full-height treatments, so keep it calm: no tilt, nothing floating. */}
+          <motion.figure
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-            className="relative mx-auto w-full max-w-[19rem] sm:max-w-[22rem] lg:max-w-[30rem]"
+            className="mx-auto w-full max-w-[19rem] sm:max-w-[22rem] lg:max-w-[27rem]"
           >
-            {/* offset frame */}
-            <div
-              className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border border-primary/30"
-              aria-hidden="true"
-            />
-            <div className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-b from-primary/[0.10] via-card to-card shadow-[0_30px_60px_-30px_hsl(221_64%_33%/0.35)]">
-              {!imageError ? (
-                <img
-                  src={`${import.meta.env.BASE_URL}images/portrait.jpg`}
-                  alt="Md. Ahashan Habib holding his bound undergraduate thesis"
-                  width={960}
-                  height={1200}
-                  className="block aspect-[4/5] w-full object-cover"
-                  loading="eager"
-                  decoding="async"
-                  onError={() => setImageError(true)}
-                />
-              ) : (
-                <div className="grid aspect-[4/5] place-items-center font-display text-6xl text-primary/40">AH</div>
-              )}
-            </div>
-
-            {/* latest paper */}
-            <a
-              href="https://doi.org/10.18653/2026.aacl-short.36"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card absolute -bottom-5 -left-3 flex max-w-[15rem] items-start gap-3 p-3.5 sm:-left-6"
-            >
-              <span className="min-w-0">
-                <span className="eyebrow block text-[10px]">Latest paper</span>
-                <span className="mt-1 block font-display text-sm font-semibold leading-snug text-foreground">
-                  RL-MR, IJCNLP-AACL 2026
-                </span>
-              </span>
-              <ArrowUpRight size={15} className="mt-0.5 shrink-0 text-primary" />
-            </a>
-          </motion.div>
+            {!imageError ? (
+              <img
+                src={`${import.meta.env.BASE_URL}images/portrait.jpg`}
+                alt="Md. Ahashan Habib holding his bound undergraduate thesis"
+                width={960}
+                height={1200}
+                className="block aspect-[4/5] w-full rounded-2xl border border-border object-cover shadow-[0_26px_50px_-30px_hsl(222_60%_20%/0.5)]"
+                loading="eager"
+                decoding="async"
+                onError={() => setImageError(true)}
+              />
+            ) : (
+              <div className="grid aspect-[4/5] place-items-center rounded-2xl border border-border bg-card font-display text-6xl text-primary/40">
+                AH
+              </div>
+            )}
+            <figcaption className="mt-3 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              <span>With my undergraduate thesis</span>
+              <span>Dhaka</span>
+            </figcaption>
+          </motion.figure>
         </div>
       </div>
 
       {/* Metrics band */}
-      <div className="relative border-y border-border bg-card/80 backdrop-blur-sm">
+      <div className="band-dark relative">
         <dl className="container-wide grid grid-cols-2 md:grid-cols-4">
           {METRICS.map((m, i) => (
             <div
               key={m.label}
-              className={`py-6 sm:py-8 ${i % 2 === 1 ? "border-l border-border pl-5 sm:pl-8" : ""} ${
+              className={`py-8 sm:py-10 ${i % 2 === 1 ? "border-l border-border pl-5 sm:pl-8" : ""} ${
                 i >= 2 ? "border-t border-border md:border-t-0" : ""
               } ${i === 2 ? "md:border-l md:pl-8" : ""}`}
             >
-              <dd className="font-display text-4xl font-semibold text-primary sm:text-5xl">{m.value}</dd>
-              <dt className="mt-2 text-sm font-medium text-foreground">{m.label}</dt>
-              <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">{m.note}</p>
+              <dd className="font-display text-5xl font-semibold text-foreground sm:text-6xl">
+                {m.value}
+              </dd>
+              <dt className="mt-3 text-sm font-medium text-foreground">{m.label}</dt>
+              <p className="mt-1 font-mono text-[11px] text-muted-foreground">{m.note}</p>
             </div>
           ))}
         </dl>
+      </div>
+
+      {/* Venues strip */}
+      <div className="relative border-b border-border bg-card">
+        <div className="container-wide flex flex-wrap items-center gap-x-8 gap-y-3 py-5">
+          <span className="eyebrow text-muted-foreground">Published &amp; accepted at</span>
+          <ul className="flex flex-wrap items-center gap-x-7 gap-y-2">
+            {VENUES.map((venue) => (
+              <li key={venue} className="font-display text-base font-semibold text-foreground/70 sm:text-lg">
+                {venue}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

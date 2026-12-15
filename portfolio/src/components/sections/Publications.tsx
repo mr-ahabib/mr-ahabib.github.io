@@ -176,12 +176,19 @@ export function Publications() {
       <ol className="space-y-4">
         {visible.map((pub) => (
           <li key={pub.title}>
-            <Reveal className="card card-hover group relative grid gap-x-8 gap-y-3 overflow-hidden p-5 sm:p-7 md:grid-cols-[4.5rem_minmax(0,1fr)] xl:grid-cols-[4.5rem_minmax(0,1fr)_12rem]">
+            <Reveal className="card card-hover group relative grid gap-x-8 gap-y-3 overflow-hidden p-5 sm:p-7 md:grid-cols-[5.5rem_minmax(0,1fr)] xl:grid-cols-[5.5rem_minmax(0,1fr)_12rem]">
               <span
                 aria-hidden="true"
-                className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-primary transition-transform duration-300 group-hover:scale-y-100"
+                className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-[hsl(221_70%_36%)] to-[hsl(200_90%_50%)] transition-transform duration-500 group-hover:scale-x-100"
               />
-              <span className="font-display text-2xl font-semibold text-primary/70 transition-colors group-hover:text-primary">{pub.year}</span>
+              <div className="flex h-fit w-fit items-baseline gap-2 rounded-xl bg-primary/[0.07] px-3.5 py-2.5 transition-colors group-hover:bg-primary group-hover:text-primary-foreground md:w-full md:flex-col md:items-center md:gap-0.5 md:py-3.5">
+                <span className="font-display text-2xl font-semibold leading-none text-primary group-hover:text-primary-foreground">
+                  {pub.year}
+                </span>
+                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground group-hover:text-primary-foreground/80">
+                  {pub.type}
+                </span>
+              </div>
 
               <div className="min-w-0">
                 <h3 className="font-display text-xl leading-snug text-foreground xl:text-[1.375rem]">

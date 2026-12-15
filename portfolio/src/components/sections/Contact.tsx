@@ -59,6 +59,7 @@ export function Contact() {
       index="09"
       label="Contact"
       title="Get in touch"
+      dark
       lead="Email is the fastest way to reach me. The form works too."
     >
       <div className="grid gap-12 lg:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] xl:gap-20">

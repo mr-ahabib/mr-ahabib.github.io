@@ -40,8 +40,11 @@ export function Research() {
       <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 2xl:grid-cols-3">
         {AREAS.map((area, i) => (
           <Reveal key={area.title} delay={(i % 3) * 0.06} className="h-full">
-            <div className="card card-hover flex h-full flex-col bg-background p-6 sm:p-7">
-              <span className="grid h-11 w-11 place-items-center rounded-lg bg-primary/[0.08] text-primary">
+            <div className="card card-hover relative flex h-full flex-col overflow-hidden bg-background p-6 sm:p-7">
+              <span className="absolute right-5 top-3 font-display text-5xl font-semibold text-primary/[0.07]" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-[hsl(221_70%_36%)] to-[hsl(205_90%_52%)] text-white shadow-[0_10px_20px_-10px_hsl(221_64%_33%/0.7)]">
                 {area.icon}
               </span>
               <h3 className="mt-5 text-xl text-foreground">{area.title}</h3>
@@ -59,7 +62,7 @@ export function Research() {
         <Reveal className="h-full">
           <a
             href="#contact"
-            className="flex h-full min-h-40 flex-col justify-end rounded-xl bg-primary p-6 text-primary-foreground transition-opacity hover:opacity-95 sm:p-7"
+            className="band-dark flex h-full min-h-40 flex-col justify-end rounded-xl p-6 transition-transform hover:-translate-y-0.5 sm:p-7"
           >
             <p className="font-display text-xl leading-snug">Working on something similar?</p>
             <p className="mt-1.5 text-sm opacity-80">Write to me →</p>

@@ -36,6 +36,7 @@ export function Section({
   lead,
   aside,
   tint = false,
+  dark = false,
   children,
 }: {
   id: string;
@@ -46,21 +47,29 @@ export function Section({
   aside?: ReactNode;
   /** Sits on a white band instead of the paper background, for rhythm. */
   tint?: boolean;
+  /** Navy band (tokens are re-pointed, so content needs no changes). */
+  dark?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={`border-t border-border py-14 sm:py-20 lg:py-24 ${tint ? "bg-card" : ""}`}>
+    <section
+      id={id}
+      className={`relative border-t border-border py-14 sm:py-20 lg:py-28 ${dark ? "band-dark" : tint ? "bg-card" : ""}`}
+    >
       <div className="container-wide grid gap-10 lg:grid-cols-[minmax(210px,280px)_minmax(0,1fr)] lg:gap-12 xl:gap-20 2xl:gap-24">
-        <header className="lg:sticky lg:top-24 lg:self-start">
-          <p className="eyebrow flex items-center gap-3">
+        <header className="relative lg:sticky lg:top-24 lg:self-start">
+          <p className="eyebrow relative flex items-center gap-3">
             <span className="h-px w-8 bg-primary" aria-hidden="true" />
             <span>
               <span className="text-muted-foreground">{index}</span> {label}
             </span>
           </p>
-          <h2 className="mt-4 text-3xl leading-[1.1] text-foreground sm:text-4xl xl:text-[2.6rem]">{title}</h2>
-          {lead && <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{lead}</p>}
-          {aside && <div className="mt-6">{aside}</div>}
+          <h2 className="relative mt-4 text-3xl leading-[1.1] text-foreground sm:text-4xl xl:text-[2.75rem]">{title}</h2>
+          {lead && <p className="relative mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{lead}</p>}
+          {aside && <div className="relative mt-6">{aside}</div>}
+          <span className="ghost-num mt-10 hidden lg:block" aria-hidden="true">
+            {index}
+          </span>
         </header>
         <div className="min-w-0">{children}</div>
       </div>

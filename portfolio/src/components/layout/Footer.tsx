@@ -7,7 +7,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[hsl(222_45%_11%)] text-white">
+    <footer className="border-t border-white/10 bg-[hsl(222_47%_10%)] text-white">
       <div className="container-wide flex flex-col gap-8 py-12 md:flex-row md:items-center md:justify-between">
         <div>
           <Logo onDark />

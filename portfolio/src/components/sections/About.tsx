@@ -9,7 +9,7 @@ export function About() {
           <p>
             I graduated in Computer Science and Engineering from United International
             University in 2024. My undergraduate thesis, on brain tumor prediction with Swin
-            Transformers, turned into my first paper as first author.
+            Transformers, was later published at IEEE INDUSCON with me as first author.
           </p>
           <p>
             In August 2024 I joined LUT University as a remote research assistant and started working on
